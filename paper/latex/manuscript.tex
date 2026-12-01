@@ -59,9 +59,9 @@ numerous brain regions, both cortical and subcortical. They also found differenc
 thickness. Haddad et al. (2023) investigated the compatibility (measured as intraclass correlation coefficients)
 of brain structure estimation between three FreeSurfer versions (5.3, 6.0, and 7.1). They reported variable
 compatibility of cortical thickness and surface area ranging from poor to excellent depending on the brain region.
-\rev{Versions 5.3 and 6.0 were more compatible with each other than version 7.1 was with version 5.3. Differences
+\linelabel{L:intro-s}\rev{Versions 5.3 and 6.0 were more compatible with each other than version 7.1 was with version 5.3. Differences
 between version 7.1 and the earlier versions were
-largely found in the cingulate gyrus and insula regions for the cortical thickness.} Another study reported
+largely found in the cingulate gyrus and insula regions for the cortical thickness.}\linelabel{L:intro-e} Another study reported
 relatively low correlation (r = .39 -- .52) between cortical thickness measured by various software (FreeSurfer,
 CIVET, and ANTs) and higher (r = .83 -- .89) correlation between FreeSurfer versions (5.0, 5.3, and 6.0; Bhagwat
 et al., 2021). Finally, Gomez-Ramirez et al. (2022) reported significant differences in subcortical volumes
@@ -70,9 +70,9 @@ software versions.
 
 Though it is increasingly well-established that both within- and between-software differences result in brain
 structure measurement differences, surprisingly little research has been done to quantify the impact of these
-measurement differences on the relationships between brain structure and behavior. \rev{This is especially important} in
+measurement differences on the relationships between brain structure and behavior. \linelabel{L:typo-s}\rev{This is especially important} in
 the context of clinical neuroscience research where MRI-derived structural brain measures are often related to
-clinical outcomes such as neurological symptom severity or clinical disease progression. Neuroimaging has been
+clinical outcomes such as neurological symptom severity or clinical disease progression.\linelabel{L:typo-e} Neuroimaging has been
 proposed as a diagnostic and prognostic marker of neurodegenerative diseases. In patients with Parkinson's disease
 (PD), MRI-derived measures such as gray matter volume and cortical thickness has been shown to be associated with
 disease severity (Hanganu et al., 2014; Le et al., 2020; Sarasso et al., 2021), disease progression (Gaurav et
@@ -145,7 +145,7 @@ scores available. Duration T2--T1: time between the two scans. Replication: PD p
 the revision (age and sex only in the QPN data).}}
 \end{table}
 
-\rev{\paragraph{Accuracy against manual labels (Mindboggle-101).} To compare the versions with a reference rather
+\rev{\paragraph{Accuracy against manual labels (Mindboggle-101).} \linelabel{L:accm-s}To compare the versions with a reference rather
 than with each other, we processed the 101 T1-weighted images of the Mindboggle-101 dataset (Klein \& Tourville,
 2012) with the four FreeSurfer versions, using the same containers and the same cross-sectional \texttt{recon-all}
 command as for PPMI. Mindboggle-101 provides manual labels of 31 cortical regions per hemisphere (DKT31 protocol)
@@ -159,16 +159,16 @@ and region by region ($\alpha = 0.05/372$ per parcellation, 62 regions $\times$ 
 (DKTatlas40) was built from 40 of the Mindboggle-101 images (Klein \& Tourville, 2012), so its Dice is partly
 in-sample; the DK parcellation, whose atlases were not built from Mindboggle-101, follows a different protocol from
 the manual labels, which lowers its Dice, but provides an independent check of the ranking of the versions. The
-subcortical labels of Mindboggle-101 are themselves FreeSurfer segmentations and were not used as a reference.}
+subcortical labels of Mindboggle-101 are themselves FreeSurfer segmentations and were not used as a reference.\linelabel{L:accm-e}}
 
 \subsection{Image acquisition and preprocessing}
 
-T1-weighted MRI images were obtained from PPMI that uses standardized acquisition parameters: repetition time =
+\linelabel{L:res-s}T1-weighted MRI images were obtained from PPMI that uses standardized acquisition parameters: repetition time =
 2300 ms, echo time = 2.98 ms, inversion time = 0.9 s, \rev{1 $\times$ 1 $\times$ 1 mm resolution}, number of slices = 192,
 field of view = 256 mm, and matrix size = 256 $\times$ 256. However, since PPMI is a multisite project, there may be
-slight differences in the sites' setup. T1-weighted MRI images were taken from QPN as a replication data with the
+slight differences in the sites' setup. \linelabel{L:qpn-s}T1-weighted MRI images were taken from QPN as a replication data with the
 following parameters: repetition time = 2300 ms, echo time = 2.98 ms, \rev{inversion time = 0.9 s, 1 $\times$ 1
-$\times$ 1 mm resolution}, number of slices = \rev{192}, field of view = \rev{256 mm}, and matrix size = 256 $\times$ 256.
+$\times$ 1 mm resolution}, number of slices = \rev{192}, field of view = \rev{256 mm}, and matrix size = 256 $\times$ 256.\linelabel{L:res-e}\linelabel{L:qpn-e}
 
 Brain images were processed using FreeSurfer 5.3, 6.0.1, 7.3.2 and 8.2.0 (referred to as FS5, FS6, FS7, FS8
 accordingly). FreeSurfer's recon-all function was used for cortical reconstruction. Volumes, cortical thickness,
@@ -191,22 +191,22 @@ and subcortical volumes as well as cortical surface areas and thickness were ext
 FreeSurfer versions using Destrieux 2009 atlas implemented in FreeSurfer. Paired t-test was used to test the
 differences between software versions (i.e., FS8 vs FS7, FS8 vs FS6, FS8 vs FS5, FS7 vs FS6, FS7 vs FS5, and FS6 vs
 FS5) across the entire cohort. Additional analyses were run separately for PD and HC groups. To test for
-differences in software variability between the two groups, a two-sample t-test was used \rev{on the relative
+differences in software variability between the two groups, a two-sample t-test was used \linelabel{L:snrm-s}\rev{on the relative
 differences between versions, with one image per participant (the first visit, on which MRIQC was run). As a
 sensitivity analysis, the same comparison was run with an OLS model adjusted for image quality (MRIQC total
-signal-to-noise ratio) and scanner manufacturer (two indicator variables, GE and Philips, with Siemens as the reference category).} \rev{Significance was assessed with a Bonferroni
+signal-to-noise ratio) and scanner manufacturer (two indicator variables, GE and Philips, with Siemens as the reference category).\linelabel{L:snrm-e}} \linelabel{L:bonf-s}\rev{Significance was assessed with a Bonferroni
 correction applied to the significance level: $\alpha = 0.05/187$ for volume (39 subcortical and 148 cortical
-regions), and $0.05/148$ for surface area and cortical thickness; tables report raw p-values. FS8 does not produce
+regions), and $0.05/148$ for surface area and cortical thickness; tables report raw p-values.\linelabel{L:bonf-e} \linelabel{L:fs8lab-s}FS8 does not produce
 six of the subcortical labels of the earlier versions (left and right vessel and choroid plexus, 5th ventricle,
 optic chiasm), and it defines the CSF label differently: it includes the extracerebral CSF (median volume
 360 cm$^3$, against 1.1 cm$^3$ in FS7). We removed these seven labels from the FS8 comparisons (32 subcortical
-structures instead of 39; the Bonferroni threshold was kept at $0.05/187$).} \rev{All version comparisons and
+structures instead of 39; the Bonferroni threshold was kept at $0.05/187$).\linelabel{L:fs8lab-e}} \linelabel{L:dkm-s}\rev{All version comparisons and
 the clinical analyses (ANCOVA, partial correlation with UPDRS-III) were repeated with the Desikan--Killiany atlas,
 to test whether the conclusions depend on the atlas. The Desikan--Killiany analyses used bilateral measures (mean
 of the two hemispheres for thickness and volume, sum for surface area; 34 regions, $\alpha = 0.05/34$ for the
 clinical tests), so that each region is summarized by a single measure, which makes the regions most affected by
 the version easier to identify; the asymmetry of the differences between versions was analysed separately (Table
-S40).}
+S40).\linelabel{L:dkm-e}}
 
 Replication analyses were run with the QPN cohort. In line with the previous analyses, paired t-test was used to
 test the differences between FreeSurfer versions. The group differences between the PPMI PD group and the QPN
@@ -237,10 +237,10 @@ of $p < .05$ (\texttt{mri\_glmfit-sim}, cached simulation, two-sided) and retain
 corrected for the two hemispheres.} \rev{The vertex-wise models were repeated with the image-quality and scanner
 covariates.}
 
-Additionally, to investigate the overlap between results yielded by FreeSurfer versions, \rev{we computed for
+\linelabel{L:agree-s}Additionally, to investigate the overlap between results yielded by FreeSurfer versions, \rev{we computed for
 each version pair the result agreement, the Sørensen--Dice index $2|A\cap B|/(|A|+|B|)$ of the sets $A$ and $B$ of
 regions with a significant result with each version (1 when both versions find the same regions, 0 when they share
-none).}
+none).\linelabel{L:agree-e}}
 
 \subsection{Code availability}
 
@@ -296,7 +296,7 @@ the sample. Results, reported in \rev{Figures~\ref{fig:1} and~\ref{fig:2}}, indi
 majority of the regions. Statistics are reported in Table~S1. Results are reported separately for PD and HC groups
 in Tables~S2 and~S3.
 
-\rev{There were significant differences between FS versions in the estimation of structural metrics based on
+\linelabel{L:lobe-s}\rev{There were significant differences between FS versions in the estimation of structural metrics based on
 FreeSurfer's Destrieux 2009 atlas (Table~\ref{tab:stage1}). Subcortical volumes differed in 27 (FS7 vs FS6) to all
 39 (FS7 vs FS5) of the 39 structures (32 compared in the FS8 pairs). Across all regions, the share of regions with a significant difference ranged
 from 77.5\% (FS7 vs FS6) to 88.2\% (FS6 vs FS5) for volume, from 50.7\% (FS8 vs FS7) to 87.2\% (FS8 vs FS5) for
@@ -306,7 +306,7 @@ found in PD and HC images separately, with fewer significant regions in the smal
 thickness: 62.8\% in PD, 41.2\% in HC). By lobe, the closeness of FS8 and FS7 in surface area came from the
 parietal (15.0\% of the regions) and frontal (39.6\%) lobes, whereas their thickness differed in all limbic regions.
 Occipital thickness differed in every region between FS7 and FS6, FS6 and FS5, and FS8 and FS6, whereas occipital
-volume differed in fewer than half of the regions between FS7 and FS6 (45.0\%) and between FS8 and FS6 (40.0\%).
+volume differed in fewer than half of the regions between FS7 and FS6 (45.0\%) and between FS8 and FS6 (40.0\%).\linelabel{L:lobe-e}
 
 \rev{FS8 differed from FS7 less than any other pair for cortical surface area and thickness, and nearly as much as
 FS5 differed from FS6 and FS7 for subcortical structures. Surface area differed between FS8 and FS7 in 50.7\% of the
@@ -319,7 +319,7 @@ Tables~\ref{tab:2} and~\ref{tab:3} was .84 for each pair that includes FS8, agai
 between FS5 and FS6 or FS7 (Figure S4). The lowest overlaps between FS8 and FS7 were for the accumbens area
 (.70--.73) and the pallidum (.77--.79).}
 
-Relative to structure size (Figures S5 and S6; left and right merged), the differences between versions in the
+\linelabel{L:relsize-s}Relative to structure size (Figures S5 and S6; left and right merged), the differences between versions in the
 subcortical gray matter were mostly 2--10\%, smallest between FS7 and FS6, and below the between-subject coefficient
 of variation of the structures (10--22\%), except for the pallidum between FS5 and FS6 or FS7 (median 33--34\%), the
 accumbens area in the FS8 comparisons (24--31\%) and the central and mid-posterior corpus callosum in comparisons
@@ -329,7 +329,7 @@ versions were not symmetric (Table S40). Depending on the version pair, the left
 differed in 5 (FS7 vs FS6) to 12 (FS7 vs FS5) of the 14 bilateral subcortical structures (12 in the FS8 pairs)
 and, out of the 74 Destrieux regions, in 11 (FS8 vs FS6) to 30 (FS6 vs FS5) regions for thickness, 23 (FS7 vs FS6
 and FS8 vs FS7) to 45 (FS7 vs FS5) for surface area and 19 (FS7 vs FS6 and FS8 vs FS7) to 47 (FS7 vs FS5) for
-volume, more often with the larger difference in the right hemisphere.}
+volume, more often with the larger difference in the right hemisphere.\linelabel{L:relsize-e}}
 
 \begin{table}[H]
 \centering\small
@@ -378,8 +378,8 @@ Parkinson's Progression Markers Initiative; QPN, Quebec Parkinson Network.}\labe
 
 Estimation of volumes, surface areas, and cortical thickness across the \rev{four} FreeSurfer versions are
 represented in Figures \rev{S1 and S2}. Between and within-subject variability is represented in
-\rev{Figures~\ref{fig:3}--\ref{fig:6}. The left hippocampus, for example, had higher between-subject variability
-than between-version variability (see Figure~\ref{fig:3}).} These variabilities were visualized in Figure \rev{S3}. The
+\rev{Figures~\ref{fig:3}--\ref{fig:6}. \linelabel{L:hippo-s}The left hippocampus, for example, had higher between-subject variability
+than between-version variability (see Figure~\ref{fig:3}).\linelabel{L:hippo-e}} These variabilities were visualized in Figure \rev{S3}. The
 shapes and overlap between hippocampi in two different subjects seem to differ more than in the same subject
 varying in the software version. This suggests that the volume itself may not be the best metric to measure
 software variability. \rev{The overlap of the segmentations between versions is reported in Figure S4.}
@@ -387,11 +387,11 @@ software variability. \rev{The overlap of the segmentations between versions is 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{variability_subcortical_part1}
-\caption{Between-version (\rev{n = 6 version pairs}) and between-subject (\rev{n = 830 images}) subcortical
+\caption{\qmark{capthree-s}Between-version (\rev{n = 6 version pairs}) and between-subject (\rev{n = 830 images}) subcortical
 volume variability\rev{, (a) lateral ventricles and cerebellum (white matter and cortex), (b) other structures,
 on separate axes because their variability is an order of magnitude larger}. Absolute difference between FreeSurfer
 versions represented as colored box plots, standard deviations \rev{of each version} represented as black
-markers. \rev{Outliers beyond the x-axis range are not shown.}}\label{fig:3}
+markers. \rev{Outliers beyond the x-axis range are not shown.}\qmark{capthree-e}}\label{fig:3}
 \end{figure}
 
 \begin{figure}[H]
@@ -509,9 +509,9 @@ thalamus only; Table S7).}
 \caption{Group differences (\rev{PD-non-MCI vs HC}) in subcortical volumes at baseline and longitudinal group
 differences in the rate of change in subcortical volumes.}\label{tab:2}
 \input{tables/table3}
-\par\smallskip\parbox{\linewidth}{\footnotesize \rev{ANCOVA (age and sex; longitudinal: also time between the
+\par\smallskip\parbox{\linewidth}{\footnotesize \qmark{tabthree-s}\rev{ANCOVA (age and sex; longitudinal: also time between the
 visits) was used to test differences between PD-non-MCI (n = 138) and HC (n = 135). Raw p-values, exact; in bold:
-significant after Bonferroni correction ($p < 0.05/14 = 0.0036$).}}
+significant after Bonferroni correction ($p < 0.05/14 = 0.0036$).}\qmark{tabthree-e}}
 \end{table}
 
 We investigated correlation between UPDRS score and subcortical volumes at baseline. \rev{The correlation between
@@ -534,8 +534,8 @@ between the visits) in PD-non-MCI patients (n = 138)} was used to test the corre
 in bold: significant after Bonferroni correction ($p < 0.05/14 = 0.0036$).}}
 \end{table}
 
-\rev{Figures~\ref{fig:subgroup} and~\ref{fig:subcorr} show the results of Tables~\ref{tab:2} and~\ref{tab:3} in the
-brain, with the colour scale of the vertex-wise maps.}
+\linelabel{L:subfig-s}\rev{Figures~\ref{fig:subgroup} and~\ref{fig:subcorr} show the results of Tables~\ref{tab:2} and~\ref{tab:3} in the
+brain, with the colour scale of the vertex-wise maps.\linelabel{L:subfig-e}}
 
 \begin{figure}[H]
 \centering
@@ -554,12 +554,12 @@ UPDRS-III and the rate of change in volume (Table~\ref{tab:3}), one row per Free
 \subsubsection*{Vertex-wise analyses}
 
 \paragraph{Correlation analyses}
-We found significant vertex-wise correlations between UPDRS score and cortical thickness at baseline. More
+\linelabel{L:vcorr-s}We found significant vertex-wise correlations between UPDRS score and cortical thickness at baseline. More
 significant clusters were found in FS5 \rev{(8 clusters) than in FS6 (3), FS7 (2), and FS8 (2). The left
 precentral or postcentral gyrus was found in every version.} In the longitudinal analysis the rate of change in
 cortical thickness \rev{significantly correlated with the rate of change in UPDRS score in one region in FS6 (left
 lingual gyrus) and two in FS8 (right precuneus and middle temporal gyrus), and in none in FS5 and FS7.} The results
-are reported in Table~\ref{tab:4}.
+are reported in Table~\ref{tab:4}.\linelabel{L:vcorr-e}
 
 \begin{table}[H]
 \centering\small
@@ -587,13 +587,13 @@ Correlations in FreeSurfer 5 and 7 were not significant. \rev{Unthresholded map:
 \end{figure}
 
 \paragraph{Group analyses}
-\rev{There were significant vertex-wise group differences between HC and PD-non-MCI patients in cortical thickness
+\linelabel{L:vgrp-s}\rev{There were significant vertex-wise group differences between HC and PD-non-MCI patients in cortical thickness
 at baseline in two regions in FS5 (left postcentral and rostral middle frontal) and two in FS6 (right inferior
 parietal and rostral middle frontal), and none in FS7 and FS8.} Additionally, we found significant group
 differences in the rate of change in cortical \rev{thickness} in multiple regions across different FS versions.
 More significant clusters were found in FS5 \rev{(4 clusters) than in FS8 (3) and FS6 (1), and none in FS7; the left
 superior temporal gyrus was found in FS5, FS6 and FS8.} The results are reported in Table~\ref{tab:5}. \rev{With
-the image-quality and scanner covariates, most longitudinal group differences disappeared (Table S8).}
+the image-quality and scanner covariates, most longitudinal group differences disappeared (Table S8).\linelabel{L:vgrp-e}}
 
 \begin{table}[H]
 \centering\small
@@ -622,7 +622,7 @@ p $<$ .05 level.}
 
 \rev{\subsection{Desikan--Killiany atlas}
 
-With the bilateral Desikan--Killiany measures (34 cortical regions; mean thickness and volume, summed surface area),
+\linelabel{L:dkr-s}With the bilateral Desikan--Killiany measures (34 cortical regions; mean thickness and volume, summed surface area),
 the versions differed in 82\% (FS8 vs FS7) to 100\% (FS8 vs FS5) of the regions for thickness, 62\% (FS8 vs FS7) to
 91\% (FS8 vs FS5) for surface area, and 81\% (FS7 vs FS6) to 96\% (FS8 vs FS5) for volume (cortical and
 subcortical), so the larger regions of this atlas did not reduce the share of regions affected. FS8 and FS7 were
@@ -633,11 +633,11 @@ caudal anterior cingulate in FS6--8), and FS7 and FS8 also found the caudal ante
 the rate of change, the pars opercularis differed in surface area in every version, with the middle temporal gyrus
 added in FS7 and FS8 and the pars triangularis in FS8; the volume of the lingual gyrus (FS6) and of the fusiform
 gyrus (FS7) differed in one version each. No version found a difference in thickness, and no region correlated with
-UPDRS-III after correction ($\alpha = 0.05/34$).}
+UPDRS-III after correction ($\alpha = 0.05/34$).\linelabel{L:dkr-e}}
 
 \rev{\subsection{Accuracy against manual labels (Mindboggle-101)}
 
-All four versions processed the 101 Mindboggle-101 images. Agreement with the manual DKT31 labels decreased slightly
+\linelabel{L:accr-s}All four versions processed the 101 Mindboggle-101 images. Agreement with the manual DKT31 labels decreased slightly
 but consistently from the oldest to the newest version (Figure~S7): the mean Dice per image (mean $\pm$ SD) was
 0.838 $\pm$ 0.023 in FS5, 0.829 $\pm$ 0.030 in FS6, 0.823 $\pm$ 0.029 in FS7 and 0.816 $\pm$ 0.029 in FS8 with
 the DKT parcellation, and 0.796,
@@ -650,7 +650,7 @@ pericalcarine ($-0.04$ to $-0.05$), caudal anterior cingulate and parahippocampa
 triangularis (both hemispheres) and the right pars opercularis and pars orbitalis did not change (DKT). The decrease
 was found in every lobe and in every Mindboggle-101 sub-dataset with more than one image. Region volumes were
 slightly overestimated in every version (median relative error $+0.2$ to $+3.8$\% with the DKT parcellation), with
-a median absolute error of 7.5\% (FS5) to 8.6\% (FS6).}
+a median absolute error of 7.5\% (FS5) to 8.6\% (FS6).\linelabel{L:accr-e}}
 
 \section{Discussion}
 
@@ -671,9 +671,9 @@ line with Haddad et al. (2023). This could suggest that researchers focusing sol
 measures should not worry about the choice of the software. However, we refrain from such recommendations since
 there is no clear pattern of regions that are less susceptible to the variability.
 
-\rev{FS8 departed from FS7 mainly in subcortical volumes (Results, Stage I), which we relate below to the
+\linelabel{L:fs8d-s}\rev{FS8 departed from FS7 mainly in subcortical volumes (Results, Stage I), which we relate below to the
 methodological changes between the versions. Because FS8 no longer produces the vessel, choroid plexus, optic chiasm
-and 5th ventricle labels, these structures cannot be carried over in longitudinal or multi-version studies.}
+and 5th ventricle labels, these structures cannot be carried over in longitudinal or multi-version studies.\linelabel{L:fs8d-e}}
 
 The impact of software variability on the estimation of all three structural measures is the same in patients
 with PD and HC as we did not find any differences between these two groups \rev{(one region out of 2,874 tests)}.
@@ -697,13 +697,13 @@ agrees with Sanz-Robinson et al. (2023), who found no correlation between data q
 FreeSurfer and FSL hippocampal volumes, and it may not hold in populations with markedly lower image quality (e.g.,
 children or patients with more severe motor symptoms).}
 
-\rev{Image quality and scanner matter more for the clinical analyses than for software variability. The scanner
+\linelabel{L:qc-s}\rev{Image quality and scanner matter more for the clinical analyses than for software variability. The scanner
 manufacturer differed between the clinical groups ($\chi^2 = 10.4$, $p = .005$; 17 PD-non-MCI and 3 HC scanned on
 Philips systems). With the signal-to-noise ratio and the manufacturer as covariates, the subcortical results were
 largely unchanged (Table S7), but the vertex-wise group differences in the rate of change in thickness almost
 disappeared: one cluster remained in FS8 and none in FS5, FS6 or FS7 (Table S8). Part of these longitudinal
 differences may therefore reflect acquisition differences between the groups rather than disease, independently of
-the FreeSurfer version.}
+the FreeSurfer version.\linelabel{L:qc-e}}
 
 To test the impact of software variability in a clinical setting, we investigated the differences between
 FreeSurfer versions in the testing of clinical hypotheses. We tested group differences (patients vs healthy
@@ -721,7 +721,7 @@ and the disease severity in \rev{one FS version (FS6), with p-values close to th
 so its significance depended on the version only because it was close to the threshold.} There are prior studies that indicate the link between the putamen volume and disease severity in PD
 (Mak et al., 2014; Wilson et al., 2019).
 
-\rev{The subcortical segmentation of FS8 had the largest effect on the clinical results. The result
+\linelabel{L:fs8c-s}\rev{The subcortical segmentation of FS8 had the largest effect on the clinical results. The result
 agreement of the significant group differences at baseline was lowest for the pairs that include FS8 (.57 with
 FS7, .67 with FS5 and FS6): the bilateral thalamus was significant in every version, but FS8 was the only version
 to detect the left accumbens area and the only version not to detect the right hippocampus. In the
@@ -732,7 +732,7 @@ FS7), and neither found a baseline group difference. They differed on the group 
 thickness: three clusters in FS8, including the left superior temporal gyrus, and none in FS7. The longitudinal correlation with disease severity was significant in two right
 hemisphere clusters (precuneus and middle temporal gyrus) in FS8 only. Agreement between two versions on cortical
 measures therefore did not imply agreement on the clinical results, and the version with the most recent
-segmentation methods changed the subcortical findings the most.}
+segmentation methods changed the subcortical findings the most.\linelabel{L:fs8c-e}}
 
 Vertex-wise analyses yielded different results depending on the FS version. There was a correlation between the
 disease severity and cortical thickness in numerous regions in FS5, a few in FS6, and only \rev{two significant
@@ -763,7 +763,7 @@ between versions than the cross-sectional ones (for the rate of change in subcor
 agreement was zero for every pair with at least one significant structure). Results close to the threshold are therefore fragile to both the version and the numerical environment,
 and effect sizes with their uncertainty are more informative than the significance of a single analysis.}
 
-\rev{To relate the differences to the software, we compared the programs and atlases each version ran at each
+\linelabel{L:why-s}\rev{To relate the differences to the software, we compared the programs and atlases each version ran at each
 step of \texttt{recon-all} in our runs with the release notes (Table S39). The three transitions differ in kind.
 FS5 to FS6 kept the same programs but retrained every atlas: the subcortical atlas used for skull stripping and
 segmentation, the spherical folding atlas, and the three cortical parcellation atlases. This is consistent with
@@ -782,18 +782,18 @@ on the replaced segmentation, while surface area and thickness, computed with th
 tools, show the fewest differences of the six pairs. The cortical differences that remain between FS8 and FS7 may
 come from the new skull stripping and the deep-learning guidance of the pial surface, which act before surface
 placement.} \rev{In FS8, the subcortical segmentation from which the volumes are computed
-(\texttt{aseg.auto\_noCCseg.mgz}) is the SynthSeg output itself; \texttt{mri\_ca\_label} is not run.}
+(\texttt{aseg.auto\_noCCseg.mgz}) is the SynthSeg output itself; \texttt{mri\_ca\_label} is not run.\linelabel{L:why-e}}
 
 Our study comes with limitations. We investigated one release of the major FS versions. Testing more versions,
 including minor releases, could provide more insight into software variability, whether there are differences
 between minor releases, and what could be the causes for the observed differences. Importantly, our study does not
 provide information on analytical accuracy. Reported data shows that there are differences in the estimation of
 structural metrics between FS versions, however, it is not possible to conclude from our data which version is
-more accurate. \rev{Moreover, the clinical consequences of the measurement differences were limited to the
+more accurate. \linelabel{L:limclin-s}\rev{Moreover, the clinical consequences of the measurement differences were limited to the
 analyses where the group differences or correlations were close to the significance threshold: the group
 differences between PD-non-MCI and HC in subcortical volumes were significant in the bilateral thalamus in every
 version, and differed between versions only for structures with weaker effects. Whether these measurement differences change conclusions in PD studies with larger effects (e.g., later disease
-stages or PD with dementia) remains to be tested.} \rev{The comparison with the manual labels of Mindboggle-101
+stages or PD with dementia) remains to be tested.\linelabel{L:limclin-e}} \linelabel{L:limacc-s}\rev{The comparison with the manual labels of Mindboggle-101
 partly addresses the question of accuracy, for the cortical parcellation: newer versions were not closer to the
 manual labels, and the agreement decreased slightly from FS5 to FS8 (mean Dice 0.838 to 0.816). This decrease is
 small compared with the differences between images (SD of the mean Dice about 0.03) but systematic, and it was
@@ -802,9 +802,10 @@ Mindboggle-101 images. It does not mean that the measures of newer versions are 
 one protocol, the atlases of FS6 and later were retrained on other images, and the regions where agreement
 decreased most (entorhinal, parahippocampal, pericalcarine) have boundaries that depend strongly on the labelling
 protocol. No manual subcortical reference was available in this dataset, so the accuracy of the subcortical
-volumes, which carried the clinical results, remains untested.} \rev{Our study does not measure the scan--rescan variability of each version, against which
-the differences between versions could be compared; Haddad et al.\ (2023) measured it, together with the
-compatibility between versions, for FreeSurfer 5.3, 6.0 and 7.1 on three test-retest datasets.}
+volumes, which carried the clinical results, remains untested.\linelabel{L:limacc-e}} \linelabel{L:retest-s}\rev{The scan--rescan reliability of FreeSurfer 5.3, 6.0 and 7.1, against which the differences
+between versions can be compared, was measured together with the compatibility between these versions by Haddad et
+al.\ (2023) on three test-retest datasets; extending this comparison to FS8 would require a test-retest dataset
+processed with the four versions.\linelabel{L:retest-e}}
 
 In conclusion, our results show that the variability across FreeSurfer versions impacts clinical results in the
 studied PD populations at both subcortical volumetric and vertex-wise levels. The results differed even though we
@@ -819,11 +820,11 @@ moves from FS7 to FS8 should expect changes of its subcortical findings larger t
 findings.} Software versions should not be
 updated during studies as it might introduce additional variability to the experiment.
 
-\rev{FreeSurfer's release notes list the methodological changes of each version, and its mailing list supports
+\linelabel{L:relnotes-s}\rev{FreeSurfer's release notes list the methodological changes of each version, and its mailing list supports
 past releases, but neither quantifies how a change affects the measures. Releasing, with each version, the
 differences in regional measures on a fixed reference dataset (for example, the PPMI images analyzed here) would
 let users anticipate the effect of an update on their own analyses; numerical variability tests such as those of
-Chatelain et al. (2023) could separate these effects from numerical noise.} Future studies may
+Chatelain et al. (2023) could separate these effects from numerical noise.\linelabel{L:relnotes-e}} Future studies may
 also implement a multiverse approach to investigate clinical questions with several different software releases.
 
 \section*{Acknowledgments}

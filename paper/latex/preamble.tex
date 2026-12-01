@@ -20,3 +20,11 @@
 \revmarkstrue
 \newcommand{\rev}[1]{\ifrevmarks{\color{blue}#1}\else#1\fi}
 \newcommand{\note}[1]{\ifrevmarks{\color{red}[#1]}\fi}
+% Line numbers in the tracked versions (\revmarkstrue), referred to by the response letter (\linelabel + xr).
+% The response letter sets \linenumsfalse before \begin{document}.
+\usepackage{lineno}
+\newif\iflinenums
+\linenumstrue
+\AtBeginDocument{\ifrevmarks\iflinenums\linenumbers\fi\fi}
+% Start/end of a caption or table note quoted in the response letter (make_quotes.py); prints nothing.
+\newcommand{\qmark}[1]{}

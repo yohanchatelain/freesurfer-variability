@@ -11,6 +11,8 @@ data/
 !/paper/latex/figures/
 # Response to reviewers quotes confidential review text: keep private
 /paper/latex/response.tex
+/paper/latex/ms_quotes.tex
+!/paper/latex/make_quotes.py
 # Python / notebooks
 __pycache__/
 *.pyc
