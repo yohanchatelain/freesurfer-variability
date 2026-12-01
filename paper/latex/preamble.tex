@@ -25,6 +25,7 @@
 \usepackage{lineno}
 \newif\iflinenums
 \linenumstrue
-\AtBeginDocument{\ifrevmarks\iflinenums\linenumbers\fi\fi}
+\AtBeginDocument{\ifrevmarks\iflinenums\linenumbers\else\renewcommand{\linelabel}[1]{}\fi
+  \else\renewcommand{\linelabel}[1]{}\fi}
 % Start/end of a caption or table note quoted in the response letter (make_quotes.py); prints nothing.
 \newcommand{\qmark}[1]{}
