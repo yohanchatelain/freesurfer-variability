@@ -1,5 +1,9 @@
 \documentclass[11pt]{article}
 \input{preamble}
+% Line numbers in the tracked version, referred to by the response letter (\linelabel + xr). Loaded here only:
+% lineno writes an aux entry per output page even when off, which overflows TeX with the supplementary's long tables.
+\usepackage{lineno}
+\AtBeginDocument{\ifrevmarks\linenumbers\else\renewcommand{\linelabel}[1]{}\fi}
 % \revmarksfalse  % uncomment for the clean version (no colours, no notes)
 
 \title{The impact of FreeSurfer versions on structural neuroimaging analyses of Parkinson's disease}
