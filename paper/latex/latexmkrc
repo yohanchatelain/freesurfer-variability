@@ -2,3 +2,5 @@
 $pdf_mode = 1;
 # Only the real documents; preamble.tex and references.tex are \input fragments.
 @default_files = ('manuscript.tex', 'supplementary.tex', 'response.tex');
+# Quoted manuscript passages of the response letter (ms_quotes.tex), regenerated from manuscript.tex.
+system('python3', 'make_quotes.py') == 0 or die "make_quotes.py failed\n";
